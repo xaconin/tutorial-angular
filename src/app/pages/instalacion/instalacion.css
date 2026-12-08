@@ -1,0 +1,220 @@
+
+:host {
+  display: block;
+  color: #242424;
+}
+
+.instalacion {
+  max-width: 1050px;
+  margin: auto;
+  padding: 60px 7%;
+  font-family: Arial, sans-serif;
+}
+
+.capitulo {
+  padding: 30px 0 70px;
+  border-bottom: 1px solid #ddd;
+}
+
+.sobretitulo,
+.numero {
+  color: #dd0031;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.capitulo h1 {
+  font-size: clamp(42px, 7vw, 75px);
+  letter-spacing: -3px;
+  margin: 25px 0;
+}
+
+.entradilla {
+  font-size: 20px;
+  color: #777;
+  line-height: 1.8;
+  max-width: 750px;
+}
+
+.bloque {
+  padding: 55px 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.bloque h2 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin: 20px 0;
+}
+
+.bloque p,
+.bloque li {
+  font-size: 16px;
+  line-height: 1.9;
+  color: #555;
+}
+
+.pasos {
+  padding-left: 25px;
+}
+
+.pasos li {
+  padding: 5px 0;
+}
+
+.tabla-requisitos {
+  margin-top: 30px;
+  border-top: 1px solid #ddd;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+  padding: 18px 10px;
+  border-bottom: 1px solid #ddd;
+  align-items: center;
+}
+
+.fila span {
+  color: #666;
+}
+
+.fila-titulo {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #dd0031;
+}
+
+.terminal {
+  background: #202124;
+  color: #f5f5f5;
+  padding: 25px;
+  margin: 25px 0;
+  overflow-x: auto;
+}
+
+.terminal-titulo {
+  display: block;
+  color: #aaa;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.terminal code {
+  display: block;
+  font-family: Consolas, monospace;
+  line-height: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.terminal code::before {
+  content: "$ ";
+  color: #ff456e;
+}
+
+figure {
+  margin: 35px 0;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #ddd;
+}
+
+figcaption {
+  font-size: 12px;
+  color: #888;
+  padding: 12px 0;
+}
+
+.enlace {
+  display: inline-block;
+  color: #dd0031;
+  font-weight: bold;
+  margin: 15px 0;
+  text-decoration: none;
+}
+
+.enlace:hover {
+  text-decoration: underline;
+}
+
+.nota {
+  padding: 25px;
+  border-left: 4px solid #dd0031;
+  background: #f5f3ee;
+  line-height: 1.8;
+  margin: 30px 0;
+}
+
+.fin-capitulo {
+  padding: 60px 0 20px;
+}
+
+.fin-capitulo span {
+  color: #dd0031;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.fin-capitulo p {
+  color: #777;
+  line-height: 1.8;
+}
+
+.fin-capitulo a {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 15px 20px;
+  background: #dd0031;
+  color: white;
+  text-decoration: none;
+}
+
+.fin-capitulo a:hover {
+  background: #a80025;
+}
+@media (max-width: 650px) {
+  .instalacion {
+    padding: 35px 6%;
+  }
+
+  .fila {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .bloque h2 {
+    font-size: 25px;
+  }
+
+  .capitulo h1 {
+    letter-spacing: -1px;
+  }
+}
+
+.video-container {
+  width: 100%;
+  margin: 30px 0;
+}
+
+.video-container video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #202124;
+  border-radius: 8px;
+}
+.pie-video {
+  font-size: 12px !important;
+  color: #888 !important;
+}

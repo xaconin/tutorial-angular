@@ -1,0 +1,43 @@
+
+.cabecera {
+  background: #dd0031;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.cabecera h1 {
+  margin: 0;
+  font-size: 36px;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #252525;
+  padding: 15px;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+}
+
+.menu a:hover {
+  background: #dd0031;
+}
+
+main {
+  min-height: 65vh;
+}
+
+footer {
+  text-align: center;
+  background: #252525;
+  color: white;
+  padding: 20px;
+}

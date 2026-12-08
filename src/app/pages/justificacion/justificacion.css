@@ -1,0 +1,24 @@
+
+.justificacion {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 25px;
+  line-height: 1.8;
+}
+
+.justificacion h1 {
+  color: #dd0031;
+  margin-bottom: 30px;
+}
+
+.justificacion h2 {
+  color: #333;
+  border-bottom: 2px solid #dd0031;
+  padding-bottom: 8px;
+  margin-top: 30px;
+}
+
+.justificacion p,
+.justificacion li {
+  font-size: 17px;
+}

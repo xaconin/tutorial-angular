@@ -1,0 +1,295 @@
+
+<article class="instalacion">
+
+  <header class="capitulo">
+    <span class="sobretitulo">CAPÍTULO 02 / PREPARACIÓN</span>
+    <h1>Instalar Angular</h1>
+    <p class="entradilla">
+      Antes de construir una aplicación, necesitamos preparar
+      nuestro entorno de desarrollo. En este capítulo instalaremos
+      las herramientas necesarias y comprobaremos que funcionan.
+    </p>
+  </header>
+
+  <section class="bloque">
+    <span class="numero">02.01</span>
+    <h2>¿Es necesaria una instalación?</h2>
+
+    <p>
+      Angular es un framework que se utiliza mediante herramientas
+      de desarrollo. Para trabajar localmente es necesario disponer
+      de Node.js, npm y Angular CLI. Estas herramientas permiten
+      crear proyectos, gestionar sus dependencias y ejecutar
+      el servidor de desarrollo.
+    </p>
+
+    <p>
+      No es necesario instalar Angular como una aplicación
+      tradicional de Windows. Angular CLI se instala utilizando
+      npm y posteriormente se crea un proyecto que contiene
+      las dependencias necesarias.
+    </p>
+  </section>
+
+  <section class="bloque">
+    <span class="numero">02.02</span>
+    <h2>Requisitos previos</h2>
+
+    <p>
+      Para desarrollar el tutorial utilizaremos un ordenador
+      con Windows, Visual Studio Code y un navegador moderno.
+    </p>
+
+    <div class="tabla-requisitos">
+      <div class="fila fila-titulo">
+        <span>Herramienta</span>
+        <span>Función</span>
+      </div>
+
+      <div class="fila">
+        <strong>Node.js</strong>
+        <span>Entorno de ejecución de JavaScript.</span>
+      </div>
+
+      <div class="fila">
+        <strong>npm</strong>
+        <span>Gestor de paquetes y dependencias.</span>
+      </div>
+
+      <div class="fila">
+        <strong>Angular CLI</strong>
+        <span>Creación y gestión de proyectos Angular.</span>
+      </div>
+
+      <div class="fila">
+        <strong>Visual Studio Code</strong>
+        <span>Editor para escribir y modificar el código.</span>
+      </div>
+
+      <div class="fila">
+        <strong>Navegador</strong>
+        <span>Visualización y comprobación de la aplicación.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <span class="numero">02.03</span>
+    <h2>Instalación de Node.js</h2>
+
+    <p>
+      Node.js proporciona el entorno necesario para ejecutar
+      herramientas JavaScript fuera del navegador. Angular CLI
+      utiliza este entorno durante el desarrollo.
+    </p>
+
+    <ol class="pasos">
+      <li>Acceder a la página oficial de Node.js.</li>
+      <li>Descargar una versión LTS compatible con Angular.</li>
+      <li>Ejecutar el instalador.</li>
+      <li>Seguir el asistente de instalación.</li>
+      <li>Comprobar la instalación desde una terminal.</li>
+    </ol>
+
+    <a class="enlace" href="https://nodejs.org/"
+       target="_blank" rel="noopener">
+      Descargar Node.js ↗
+    </a>
+
+    <div class="terminal">
+      <span class="terminal-titulo">PowerShell / CMD</span>
+      <code>node -v</code>
+      <code>npm -v</code>
+    </div>
+
+    <section class="bloque">
+  <span class="numero">DEMO 01</span>
+  <h2>Instalación paso a paso</h2>
+
+  <p>
+    En el siguiente vídeo se muestra el proceso de
+    instalación de las herramientas y la comprobación
+    del entorno de desarrollo.
+  </p>
+<div class="video-container">
+  <video controls preload="metadata"
+         poster="/images/nodeinstalacion.png">
+    <source src="/videos/nodeinstalacion.mp4"
+            type="video/mp4">
+    Tu navegador no admite la reproducción de vídeo.
+  </video>
+</div>
+  <p class="pie-video">
+    Vídeo 1. Preparación del entorno Angular.
+    Elaboración propia.
+  </p>
+</section>
+  </section>
+
+  <section class="bloque">
+    <span class="numero">02.04</span>
+    <h2>Instalación de Angular CLI</h2>
+
+    <p>
+      Angular CLI es la interfaz de línea de comandos oficial
+      de Angular. Permite generar proyectos, componentes,
+      servicios y ejecutar tareas de desarrollo.
+    </p>
+
+    <p>
+      Una vez instalado Node.js, abrimos una terminal y
+      ejecutamos el siguiente comando:
+    </p>
+
+    <div class="terminal">
+      <span class="terminal-titulo">Instalación global</span>
+      <code>npm install -g @angular/cli</code>
+    </div>
+
+    <p>
+      La opción <strong>-g</strong> indica que la herramienta
+      se instala globalmente, de modo que podemos utilizar
+      el comando ng desde distintos directorios.
+    </p>
+
+    <div class="terminal">
+      <span class="terminal-titulo">Comprobación</span>
+      <code>ng version</code>
+    </div>
+
+    <figure>
+      <img src="/images/instalacion-cli.png"
+           alt="Angular CLI instalado en la terminal">
+      <figcaption>
+        Figura 2. Comprobación de Angular CLI.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="bloque">
+    <span class="numero">02.05</span>
+    <h2>Versiones compatibles</h2>
+
+    <p>
+      Angular necesita una versión de Node.js compatible
+      con la versión concreta del framework que vayamos
+      a utilizar. No todas las versiones de Node.js
+      son compatibles con todas las versiones de Angular.
+    </p>
+
+    <p>
+      Para evitar incompatibilidades, debemos consultar
+      la tabla oficial de versiones antes de instalar
+      o actualizar el entorno.
+    </p>
+
+    <a class="enlace"
+       href="https://angular.dev/reference/versions"
+       target="_blank" rel="noopener">
+      Consultar compatibilidad oficial ↗
+    </a>
+
+    <aside class="nota">
+      <strong>Importante:</strong>
+      En este tutorial se debe indicar la versión real
+      de Angular y Node.js utilizada durante el desarrollo.
+      Las versiones compatibles pueden cambiar.
+    </aside>
+  </section>
+
+  <section class="bloque">
+    <span class="numero">02.06</span>
+    <h2>Rutas y variables de entorno</h2>
+
+    <p>
+      Durante la instalación, Node.js incorpora las herramientas
+      necesarias para utilizar npm. En Windows, el instalador
+      normalmente configura las rutas de acceso.
+    </p>
+
+    <p>
+      La variable PATH permite ejecutar comandos desde
+      cualquier terminal sin indicar la ruta completa
+      del ejecutable.
+    </p>
+
+    <p>
+      Podemos comprobar las rutas mediante:
+    </p>
+
+    <div class="terminal">
+      <code>where node</code>
+      <code>where npm</code>
+      <code>where ng</code>
+    </div>
+
+    <p>
+      También podemos consultar la configuración de npm:
+    </p>
+
+    <div class="terminal">
+      <code>npm config get prefix</code>
+      <code>npm config get cache</code>
+    </div>
+
+    <p>
+      No es necesario crear manualmente variables específicas
+      de Angular para una instalación convencional.
+    </p>
+  </section>
+
+  <section class="bloque">
+    <span class="numero">02.07</span>
+    <h2>¿Necesita una base de datos?</h2>
+
+    <p>
+      Angular no necesita una base de datos para instalarse
+      ni para ejecutar una aplicación básica.
+    </p>
+
+    <p>
+      Si desarrollamos una aplicación que necesita almacenar
+      información, podemos conectarla a una API o backend
+      que gestione el acceso a bases de datos como MySQL,
+      PostgreSQL o MongoDB.
+    </p>
+
+    <p>
+      Angular se encarga principalmente de la interfaz
+      y la lógica del cliente, mientras que el servidor
+      suele gestionar la persistencia y la seguridad
+      de los datos.
+    </p>
+  </section>
+
+  <section class="bloque">
+    <span class="numero">02.08</span>
+    <h2>Comprobación final</h2>
+
+    <p>
+      Una vez preparado el entorno, podemos verificar
+      que Angular CLI responde correctamente.
+    </p>
+
+    <div class="terminal">
+      <code>ng version</code>
+    </div>
+
+    <p>
+      Si aparece información sobre Angular CLI y sus
+      dependencias, la instalación se ha completado.
+    </p>
+  </section>
+
+  <footer class="fin-capitulo">
+    <span>CAPÍTULO 02 COMPLETADO</span>
+    <p>
+      Ya tenemos las herramientas necesarias para comenzar
+      a construir nuestra primera aplicación.
+    </p>
+    <a routerLink="/primeros-pasos">
+      Continuar: Hola Mundo →
+    </a>
+  </footer>
+
+</article>
