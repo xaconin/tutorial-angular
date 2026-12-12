@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-conclusiones',
-  styleUrl: './conclusiones.css',
+  imports: [RouterLink],
   templateUrl: './conclusiones.html',
+  styleUrl: './conclusiones.css'
 })
-export class Conclusiones {}
+export class Conclusiones {
+}

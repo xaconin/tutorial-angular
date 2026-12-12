@@ -1,1 +1,237 @@
-<p>utilizacion works!</p>
+<main class="capitulo">
+
+  <header class="cabecera-capitulo">
+    <span class="numero-capitulo">CAPÍTULO 04</span>
+    <h1>Utilización de Angular</h1>
+    <p>
+      Aprende a crear interacciones y navegar entre las diferentes
+      vistas de una aplicación Angular.
+    </p>
+  </header>
+
+  <section>
+    <h2>Interacción y eventos</h2>
+
+    <p>
+      Angular permite desarrollar aplicaciones dinámicas capaces
+      de responder a las acciones realizadas por los usuarios.
+      Para ello dispone de un sistema de eventos que conecta
+      las interacciones de la interfaz con la lógica definida
+      en los componentes.
+    </p>
+
+    <p>
+      Uno de los eventos más habituales es <code>(click)</code>,
+      que permite ejecutar una función cuando se pulsa un elemento.
+    </p>
+
+    <h3>Ejemplo: ejecutar una acción</h3>
+
+    <p>
+      Podemos asociar un botón a una función definida en
+      TypeScript. Cuando el usuario lo pulsa, Angular ejecuta
+      el método correspondiente.
+    </p>
+
+    <pre class="codigo"><code [textContent]="ejemploFuncion"></code></pre>
+
+    <p>
+      La función se declara dentro de la clase del componente
+      y se invoca desde la plantilla mediante el evento
+      de pulsación.
+    </p>
+
+    <pre class="codigo"><code [textContent]="ejemploBoton"></code></pre>
+
+    <p>
+      De esta forma separamos la estructura visual de la
+      aplicación de la lógica que determina su comportamiento.
+    </p>
+  </section>
+
+  <section>
+    <h2>Modificar los datos de un componente</h2>
+
+    <p>
+      Los eventos también permiten modificar propiedades
+      del componente y actualizar automáticamente la
+      información que aparece en pantalla.
+    </p>
+
+    <p>
+      Angular combina las funciones de TypeScript con
+      la interpolación para reflejar los cambios en la interfaz.
+    </p>
+
+    <h3>Definición de la propiedad y la acción</h3>
+
+    <pre class="codigo"><code [textContent]="ejemploPropiedad"></code></pre>
+
+    <p>
+      La palabra <code>this</code> permite acceder a las
+      propiedades del propio componente. En este caso,
+      el método modifica el contenido de la variable
+      mensaje.
+    </p>
+
+    <h3>Mostrar el contenido en la plantilla</h3>
+
+    <pre class="codigo"><code [textContent]="ejemploPlantilla"></code></pre>
+
+    <p>
+      Inicialmente se muestra el mensaje de bienvenida.
+      Cuando pulsamos el botón, Angular ejecuta la función
+      y actualiza automáticamente el encabezado.
+    </p>
+
+    <h3>Prueba interactiva</h3>
+
+    <div class="demo-angular">
+      <p class="etiqueta-demo">EJEMPLO EN FUNCIONAMIENTO</p>
+
+      <h2 [textContent]="mensaje"></h2>
+
+      <button (click)="cambiarMensaje()">
+        Cambiar mensaje
+      </button>
+
+      <button class="boton-secundario"
+              (click)="restaurarMensaje()">
+        Restaurar
+      </button>
+    </div>
+
+    <p class="nota">
+      La demostración utiliza las mismas propiedades y métodos
+      explicados anteriormente. Es un componente Angular funcional.
+    </p>
+  </section>
+
+  <section>
+    <h2>Navegación entre páginas</h2>
+
+    <p>
+      Las aplicaciones web suelen estar formadas por diferentes
+      páginas o vistas. Angular proporciona un sistema de
+      enrutamiento que permite desplazarse entre ellas
+      sin recargar completamente el documento.
+    </p>
+
+    <p>
+      Este mecanismo se conoce como Angular Router.
+      Para crear enlaces internos utilizamos la directiva
+      <code>RouterLink</code>.
+    </p>
+
+    <h3>¿Qué es RouterLink?</h3>
+
+    <p>
+      RouterLink permite asociar un elemento de la interfaz
+      a una ruta definida en la aplicación.
+    </p>
+
+    <pre class="codigo"><code [textContent]="ejemploRouterLink"></code></pre>
+
+    <p>
+      Cuando el usuario pulsa el enlace, Angular muestra
+      el componente asociado a esa ruta y mantiene
+      la navegación dentro de la aplicación.
+    </p>
+
+    <h3>Importar RouterLink</h3>
+
+    <p>
+      En los componentes standalone que utilizan esta directiva,
+      debemos importarla desde el paquete de enrutamiento.
+    </p>
+
+    <pre class="codigo"><code [textContent]="ejemploImportRouter"></code></pre>
+
+    <p>
+      Una vez importada, podemos utilizar RouterLink
+      en los enlaces de nuestra plantilla.
+    </p>
+  </section>
+
+  <section>
+    <h2>Ejemplo de navegación</h2>
+
+    <p>
+      En nuestro tutorial podemos enlazar los diferentes
+      capítulos para facilitar el recorrido del usuario.
+    </p>
+
+    <pre class="codigo"><code [textContent]="ejemploNavegacion"></code></pre>
+
+    <p>
+      La ruta debe estar previamente definida en
+      <code>app.routes.ts</code>. Angular se encargará
+      de mostrar el componente correspondiente.
+    </p>
+
+    <div class="demo-angular">
+      <p class="etiqueta-demo">PRUEBA LA NAVEGACIÓN</p>
+
+      <a routerLink="/funcionamiento" class="enlace-demo">
+        Ir al capítulo Funcionamiento →
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Eventos y navegación</h2>
+
+    <p>
+      Aunque ambos mecanismos permiten interactuar con
+      la aplicación, su finalidad es diferente.
+    </p>
+
+    <ul>
+      <li>
+        <strong>Eventos:</strong> ejecutan acciones,
+        modifican datos o responden a interacciones.
+      </li>
+      <li>
+        <strong>RouterLink:</strong> permite navegar
+        entre las diferentes vistas de la aplicación.
+      </li>
+    </ul>
+
+    <p>
+      Su utilización conjunta permite construir interfaces
+      dinámicas, organizadas y fáciles de utilizar.
+    </p>
+  </section>
+
+  <section class="conclusion-capitulo">
+    <h2>Conclusiones</h2>
+
+    <p>
+      La vinculación de eventos y el sistema de enrutamiento
+      constituyen dos herramientas fundamentales de Angular.
+    </p>
+
+    <p>
+      Los eventos permiten responder a las acciones del usuario,
+      mientras que RouterLink facilita la navegación entre
+      diferentes vistas sin necesidad de recargar la página.
+    </p>
+
+    <p>
+      Con estos mecanismos podemos desarrollar aplicaciones
+      interactivas y estructuradas, separando la lógica
+      de la interfaz y mejorando la experiencia de navegación.
+    </p>
+  </section>
+
+  <nav class="navegacion-capitulos">
+    <a routerLink="/primeros-pasos">
+      ← Primeros pasos
+    </a>
+
+    <a routerLink="/funcionamiento">
+      Funcionamiento →
+    </a>
+  </nav>
+
+</main>

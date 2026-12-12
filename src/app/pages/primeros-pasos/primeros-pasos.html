@@ -1,1 +1,347 @@
-<p>primeros-pasos works!</p>
+
+<main class="primeros-pasos">
+
+  <!-- CABECERA -->
+  <header class="capitulo">
+
+    <span class="sobretitulo">
+      CAPÍTULO 03 / PRIMEROS PASOS
+    </span>
+
+    <h1>Hola,<br><span>Mundo.</span></h1>
+
+    <p class="entradilla">
+      Ha llegado el momento de escribir nuestra primera
+      aplicación Angular. En este capítulo descubriremos
+      cómo se construye un componente, cómo se relaciona
+      con su plantilla y cómo muestra información dinámica.
+    </p>
+
+    <div class="objetivo">
+      <span>OBJETIVO DEL CAPÍTULO</span>
+      <p>
+        Comprender la estructura básica de un componente Angular,
+        mostrar información mediante interpolación y reaccionar
+        a una acción del usuario.
+      </p>
+    </div>
+
+  </header>
+
+
+  <!-- 01 -->
+  <section class="bloque">
+
+    <span class="numero">01 — CONCEPTO</span>
+
+    <h2>¿Qué es una aplicación Angular?</h2>
+
+    <p>
+      Angular es un framework que permite desarrollar aplicaciones
+      web mediante componentes. Cada componente representa una
+      parte de la interfaz y combina lógica, estructura y
+      presentación.
+    </p>
+
+    <p>
+      Una aplicación Angular se compone habitualmente de varios
+      componentes que trabajan conjuntamente. El componente raíz
+      sirve como punto de entrada visual y puede contener otros
+      componentes que forman la aplicación.
+    </p>
+
+    <div class="concepto">
+      <span>COMPONENTE</span>
+      <strong>+</strong>
+      <span>PLANTILLA</span>
+      <strong>+</strong>
+      <span>DATOS</span>
+      <strong>→</strong>
+      <span>INTERFAZ</span>
+    </div>
+
+    <p>
+      En nuestro ejemplo construiremos un componente sencillo
+      que mostrará un mensaje y permitirá modificarlo.
+    </p>
+
+  </section>
+
+
+  <!-- 02 -->
+  <section class="bloque">
+
+    <span class="numero">02 — ESTRUCTURA</span>
+
+    <h2>Conociendo nuestro componente</h2>
+
+    <p>
+      El componente está definido en el archivo
+      <strong>primeros-pasos.ts</strong>. Este archivo contiene
+      la clase que representa su comportamiento.
+    </p>
+
+    <pre class="codigo"><code>export class PrimerosPasos &#123;
+
+  nombre = 'Angular';
+  mensaje = '¡Hola Mundo!';
+  contador = 0;
+
+&#125;</code></pre>
+
+    <p>
+      La palabra clave <code>export</code> permite que la clase
+      pueda utilizarse desde otros archivos.
+    </p>
+
+    <p>
+      Las propiedades <code>nombre</code>, <code>mensaje</code>
+      y <code>contador</code> almacenan los datos que empleará
+      nuestra interfaz.
+    </p>
+
+    <div class="nota">
+      <strong>Importante:</strong>
+      En Angular, la clase TypeScript contiene los datos y la
+      lógica. La plantilla HTML se encarga de presentar esa
+      información al usuario.
+    </div>
+
+  </section>
+
+
+  <!-- 03 -->
+  <section class="bloque">
+
+    <span class="numero">03 — DECORADOR</span>
+
+    <h2>¿Qué hace @Component?</h2>
+
+    <p>
+      Angular utiliza el decorador <code>@Component</code>
+      para identificar una clase como componente y asociarla
+      con los recursos que necesita.
+    </p>
+
+    <pre class="codigo"><code>@Component(&#123;
+  selector: 'app-primeros-pasos',
+  imports: [RouterLink],
+  templateUrl: './primeros-pasos.html',
+  styleUrl: './primeros-pasos.css'
+&#125;)</code></pre>
+
+    <ul class="explicacion">
+      <li>
+        <strong>selector:</strong>
+        identifica el componente mediante una etiqueta HTML
+        cuando se utiliza dentro de otra plantilla.
+      </li>
+      <li>
+        <strong>imports:</strong>
+        declara las dependencias utilizadas en la plantilla.
+        En este caso, RouterLink permite navegar entre rutas.
+      </li>
+      <li>
+        <strong>templateUrl:</strong>
+        indica dónde se encuentra la plantilla HTML.
+      </li>
+      <li>
+        <strong>styleUrl:</strong>
+        señala el archivo CSS asociado al componente.
+      </li>
+    </ul>
+
+    <p>
+      De esta forma, Angular relaciona la clase, la plantilla
+      y los estilos para construir el componente.
+    </p>
+
+  </section>
+
+
+  <!-- 04 -->
+  <section class="bloque">
+
+    <span class="numero">04 — INTERPOLACIÓN</span>
+
+    <h2>Mostrar datos en HTML</h2>
+
+    <p>
+      Una de las funcionalidades más sencillas de Angular
+      es la interpolación. Permite mostrar el valor de una
+      propiedad de TypeScript dentro de la plantilla.
+    </p>
+
+<pre class="codigo"><code>
+    <textarea readonly rows="2" class="codigo-texto" ngNonBindable>
+    <h2>{{ mensaje }}</h2>
+    <p>Bienvenido a {{ nombre }}</p>
+    </textarea>
+</code></pre>
+
+    <p>
+      Las dobles llaves indican que Angular debe evaluar
+      una expresión y representar su resultado.
+    </p>
+
+    <p>
+      Si la propiedad <code>mensaje</code> contiene
+      <code>¡Hola Mundo!</code>, ese será el texto que
+      aparecerá en el navegador.
+    </p>
+
+    <div class="nota">
+      La interpolación se utiliza principalmente para mostrar
+      valores. No es necesario escribir manualmente el contenido
+      cada vez que cambia una propiedad.
+    </div>
+
+  </section>
+
+
+  <!-- 05 -->
+  <section class="bloque">
+
+    <span class="numero">05 — INTERACCIÓN</span>
+
+    <h2>Responder a las acciones</h2>
+
+    <p>
+      Angular también permite asociar eventos de la interfaz
+      con métodos definidos en el componente.
+    </p>
+
+    <pre class="codigo"><code>&lt;button (click)="cambiarMensaje()"&gt;
+  Cambiar mensaje
+&lt;/button&gt;</code></pre>
+
+    <p>
+      La expresión <code>(click)</code> indica que cuando el
+      usuario pulsa el botón se ejecutará el método
+      <code>cambiarMensaje()</code>.
+    </p>
+
+    <pre class="codigo"><code>cambiarMensaje() &#123;
+  this.contador++;
+
+  this.mensaje = this.contador % 2 === 0
+    ? '¡Hola Mundo!'
+    : '¡Angular está funcionando!';
+&#125;</code></pre>
+
+    <p>
+      El método incrementa el contador y alterna el mensaje.
+      La palabra <code>this</code> hace referencia a las
+      propiedades y métodos de la instancia del componente.
+    </p>
+
+    <p>
+      Al cambiar la propiedad, Angular actualiza la
+      representación correspondiente de la plantilla.
+    </p>
+
+  </section>
+
+
+  <!-- 06 -->
+  <section class="bloque">
+
+    <span class="numero">06 — DEMOSTRACIÓN</span>
+
+    <h2>Tu primer Hola Mundo</h2>
+
+    <p>
+      Ahora puedes probar el componente directamente.
+      Pulsa el botón para modificar el mensaje y observar
+      cómo cambia la interfaz.
+    </p>
+
+    <div class="resultado">
+
+      <span class="resultado-etiqueta">
+        APLICACIÓN ANGULAR EN EJECUCIÓN
+      </span>
+
+      <h3>&#123;&#123; mensaje &#125;&#125;</h3>
+
+      <p>Bienvenido a &#123;&#123; nombre &#125;&#125;</p>
+
+      <button (click)="cambiarMensaje()">
+        Cambiar mensaje
+      </button>
+
+      <span class="contador">
+        Interacciones realizadas: &#123;&#123; contador &#125;&#125;
+      </span>
+
+    </div>
+
+    <p>
+      Esta demostración muestra la relación entre el código
+      TypeScript, la plantilla HTML y la interacción del usuario.
+    </p>
+
+  </section>
+
+
+  <!-- 07 -->
+  <section class="bloque">
+
+    <span class="numero">07 — EJECUCIÓN</span>
+
+    <h2>Visualizar la aplicación</h2>
+
+    <p>
+      Para iniciar el servidor de desarrollo de Angular
+      utilizamos el siguiente comando desde la carpeta
+      raíz del proyecto:
+    </p>
+
+    <pre class="codigo"><code>ng serve</code></pre>
+
+    <p>
+      Angular compila la aplicación y pone en marcha un
+      servidor local. Podemos acceder a él desde el navegador
+      mediante la dirección:
+    </p>
+
+    <pre class="codigo"><code>http://localhost:4200</code></pre>
+
+    <p>
+      Para visualizar nuestro capítulo, accedemos a la ruta
+      correspondiente:
+    </p>
+
+    <pre class="codigo"><code>http://localhost:4200/primeros-pasos</code></pre>
+
+    <div class="nota">
+      Durante el desarrollo, Angular detecta los cambios
+      realizados en los archivos y actualiza la aplicación
+      para facilitar su comprobación.
+    </div>
+
+  </section>
+
+
+  <!-- CIERRE -->
+  <footer class="fin-capitulo">
+
+    <span>CAPÍTULO COMPLETADO</span>
+
+    <h2>Ya sabemos cómo funciona un componente.</h2>
+
+    <p>
+      Hemos creado propiedades, mostrado información mediante
+      interpolación y reaccionado a eventos. En el siguiente
+      capítulo aplicaremos estos conceptos para construir
+      una aplicación más completa.
+    </p>
+
+   <nav class="navegacion-capitulos">
+  <a routerLink="/instalacion">← Instalación</a>
+  <a routerLink="/utilizacion">Utilización →</a>
+</nav>
+
+  </footer>
+
+</main>

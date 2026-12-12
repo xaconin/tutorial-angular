@@ -1,1 +1,297 @@
-<p>funcionamiento works!</p>
+<main class="capitulo">
+
+  <header class="cabecera-capitulo">
+    <span class="numero-capitulo">CAPÍTULO 05</span>
+    <h1>Funcionamiento de Angular</h1>
+    <p>
+      Descubre cómo se organiza un proyecto Angular,
+      cómo se relacionan sus archivos y cómo modificar
+      sus componentes.
+    </p>
+  </header>
+
+  <section>
+    <h2>Organización de un proyecto</h2>
+
+    <p>
+      Angular estructura las aplicaciones mediante componentes
+      y archivos que separan la lógica, la presentación
+      y los estilos visuales.
+    </p>
+
+    <p>
+      Esta organización facilita el mantenimiento del código,
+      permite reutilizar funcionalidades y ayuda a distribuir
+      el desarrollo en diferentes partes de la aplicación.
+    </p>
+
+    <h3>Estructura habitual</h3>
+
+    <p>
+      Al crear un proyecto con Angular CLI se genera una
+      estructura inicial que contiene los archivos necesarios
+      para comenzar a desarrollar.
+    </p>
+
+    <pre class="codigo"><code [textContent]="ejemploEstructura"></code></pre>
+
+    <p>
+      Dentro de esta estructura encontramos los archivos
+      principales de la aplicación, así como carpetas
+      destinadas a organizar componentes y recursos.
+    </p>
+  </section>
+
+  <section>
+    <h2>Archivos principales</h2>
+
+    <p>
+      Cada archivo tiene una responsabilidad concreta
+      dentro del proyecto.
+    </p>
+
+    <ul class="lista-archivos">
+      <li>
+        <strong>app.ts:</strong>
+        contiene la clase y configuración del componente raíz.
+      </li>
+      <li>
+        <strong>app.html:</strong>
+        define la plantilla visual del componente principal.
+      </li>
+      <li>
+        <strong>app.css:</strong>
+        establece los estilos asociados a ese componente.
+      </li>
+      <li>
+        <strong>app.routes.ts:</strong>
+        define las rutas que permiten navegar por la aplicación.
+      </li>
+      <li>
+        <strong>main.ts:</strong>
+        inicia la aplicación Angular.
+      </li>
+      <li>
+        <strong>index.html:</strong>
+        es el documento HTML inicial que carga la aplicación.
+      </li>
+      <li>
+        <strong>public/:</strong>
+        permite almacenar imágenes, vídeos y otros recursos estáticos.
+      </li>
+    </ul>
+
+    <p class="nota">
+      Angular CLI puede generar nombres y estructuras ligeramente
+      diferentes según la versión y las opciones seleccionadas
+      al crear el proyecto.
+    </p>
+  </section>
+
+  <section>
+    <h2>Arquitectura basada en componentes</h2>
+
+    <p>
+      Los componentes representan partes independientes
+      de la interfaz. Cada uno puede tener su propia lógica,
+      plantilla y estilos.
+    </p>
+
+    <p>
+      En Angular moderno, un componente standalone puede
+      declarar directamente las dependencias que utiliza
+      en su plantilla.
+    </p>
+
+    <h3>Ejemplo de un componente</h3>
+
+    <p>
+      A continuación se muestra una estructura simplificada
+      de un componente Angular.
+    </p>
+
+    <pre class="codigo"><code [textContent]="ejemploComponente"></code></pre>
+
+    <p>
+      El decorador Component proporciona información
+      sobre el selector, la plantilla y los estilos.
+      La clase contiene los datos y métodos que utiliza
+      el componente.
+    </p>
+  </section>
+
+  <section>
+    <h2>Relación entre TypeScript y HTML</h2>
+
+    <p>
+      TypeScript permite definir propiedades y funciones
+      que posteriormente se utilizan desde la plantilla HTML.
+    </p>
+
+    <p>
+      Mediante la vinculación de datos podemos mostrar
+      valores y responder a las acciones del usuario.
+    </p>
+
+    <h3>Definir propiedades y métodos</h3>
+
+    <pre class="codigo"><code [textContent]="ejemploTypeScript"></code></pre>
+
+    <h3>Utilizar los datos en la plantilla</h3>
+
+    <pre class="codigo"><code [textContent]="ejemploHtml"></code></pre>
+
+    <p>
+      Cuando el usuario interactúa con el botón,
+      Angular ejecuta el método y actualiza la información
+      mostrada en la interfaz.
+    </p>
+
+    <h3>Demostración interactiva</h3>
+
+    <div class="demo-angular">
+      <p class="etiqueta-demo">COMPONENTE EN FUNCIONAMIENTO</p>
+
+      <h2 [textContent]="tituloDemo"></h2>
+
+      <p [textContent]="descripcionDemo"></p>
+
+      <button (click)="modificarDemo()">
+        Modificar componente
+      </button>
+
+      <button class="boton-secundario"
+              (click)="restaurarDemo()">
+        Restaurar
+      </button>
+    </div>
+
+    <p class="nota">
+      Esta demostración modifica propiedades del componente
+      y refleja los cambios en la plantilla sin recargar
+      la página.
+    </p>
+  </section>
+
+  <section>
+    <h2>Relación entre HTML y CSS</h2>
+
+    <p>
+      La plantilla HTML define los elementos que aparecen
+      en pantalla, mientras que CSS controla su presentación.
+    </p>
+
+    <p>
+      Angular permite asociar una hoja de estilos específica
+      a cada componente, ayudando a mantener organizado
+      el diseño de la aplicación.
+    </p>
+
+    <h3>Ejemplo de estilos</h3>
+
+    <pre class="codigo"><code [textContent]="ejemploCss"></code></pre>
+
+    <p>
+      Podemos modificar colores, tamaños, márgenes y otros
+      aspectos visuales sin alterar la lógica del componente.
+    </p>
+  </section>
+
+  <section>
+    <h2>Modificar y reutilizar recursos</h2>
+
+    <p>
+      Los archivos de una aplicación pueden editarse
+      directamente desde Visual Studio Code.
+      Al guardar los cambios, Angular CLI suele actualizar
+      automáticamente la aplicación durante el desarrollo.
+    </p>
+
+    <p>
+      Los recursos estáticos, como imágenes o vídeos,
+      pueden almacenarse en la carpeta public y utilizarse
+      desde las plantillas mediante sus rutas.
+    </p>
+
+    <h3>Referenciar una imagen</h3>
+
+    <pre class="codigo"><code [textContent]="ejemploImagen"></code></pre>
+
+    <p>
+      Este mecanismo permite compartir recursos visuales
+      entre diferentes componentes y páginas del proyecto.
+    </p>
+
+    <div class="demo-angular">
+      <p class="etiqueta-demo">RECURSO ESTÁTICO</p>
+
+      <p>
+        En nuestro tutorial utilizamos imágenes y vídeos
+        almacenados en public para documentar los procesos.
+      </p>
+
+      <p class="ruta-recurso">
+        public/images/<br>
+        public/video/
+      </p>
+      
+    </div>
+  </section>
+
+  <section>
+    <h2>Actualización durante el desarrollo</h2>
+
+    <p>
+      Angular CLI incorpora un servidor de desarrollo
+      que permite visualizar la aplicación mientras
+      trabajamos en ella.
+    </p>
+
+    <pre class="codigo"><code>ng serve</code></pre>
+
+    <p>
+      Una vez iniciado, podemos acceder a la dirección
+      local indicada por el servidor, habitualmente
+      localhost:4200.
+    </p>
+
+    <p>
+      Cuando modificamos archivos del proyecto y guardamos
+      los cambios, el entorno de desarrollo recompila
+      la aplicación y actualiza la vista.
+    </p>
+  </section>
+
+  <section class="conclusion-capitulo">
+    <h2>Conclusiones</h2>
+
+    <p>
+      La arquitectura de Angular permite organizar una
+      aplicación mediante componentes independientes
+      que combinan lógica, estructura y presentación.
+    </p>
+
+    <p>
+      Comprender la función de los archivos principales
+      facilita la modificación del proyecto y el desarrollo
+      de nuevas funcionalidades.
+    </p>
+
+    <p>
+      La separación de responsabilidades, la reutilización
+      de recursos y las herramientas de desarrollo de Angular
+      permiten construir aplicaciones mantenibles y escalables.
+    </p>
+  </section>
+
+  <nav class="navegacion-capitulos">
+    <a routerLink="/utilizacion">
+      ← Utilización
+    </a>
+
+    <a routerLink="/conclusiones">
+      Conclusiones →
+    </a>
+  </nav>
+
+</main>

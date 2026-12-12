@@ -1,9 +1,25 @@
+
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-primeros-pasos',
-  styleUrl: './primeros-pasos.css',
+  imports: [RouterLink],
   templateUrl: './primeros-pasos.html',
+  styleUrl: './primeros-pasos.css'
 })
-export class PrimerosPasos {}
+export class PrimerosPasos {
+
+  nombre = 'Angular';
+  mensaje = '¡Hola Mundo!';
+  contador = 0;
+
+  cambiarMensaje() {
+    this.contador++;
+
+    this.mensaje = this.contador % 2 === 0
+      ? '¡Hola Mundo!'
+      : '¡Angular está funcionando!';
+  }
+
+}

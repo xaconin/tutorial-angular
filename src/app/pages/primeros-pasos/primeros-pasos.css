@@ -1,0 +1,293 @@
+
+
+:host {
+  display: block;
+  color: #242424;
+  font-family: Arial, sans-serif;
+}
+
+.primeros-pasos {
+  max-width: 1050px;
+  margin: auto;
+  padding: 60px 7%;
+}
+
+/* Cabecera */
+
+.capitulo {
+  padding: 30px 0 70px;
+  border-bottom: 1px solid #ddd;
+}
+
+.sobretitulo,
+.numero {
+  color: #dd0031;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.capitulo h1 {
+  font-size: clamp(42px, 7vw, 75px);
+  letter-spacing: -3px;
+  line-height: 1;
+  margin: 25px 0;
+}
+
+.capitulo h1 span {
+  color: #dd0031;
+}
+
+.entradilla {
+  font-size: 20px;
+  color: #777;
+  line-height: 1.8;
+  max-width: 750px;
+}
+
+/* Objetivo */
+
+.objetivo {
+  margin-top: 30px;
+  padding: 22px 25px;
+  background: #f5f3ee;
+  border-left: 4px solid #dd0031;
+}
+
+.objetivo span {
+  color: #dd0031;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.objetivo p {
+  margin-bottom: 0;
+  color: #555;
+  line-height: 1.8;
+}
+
+/* Apartados */
+
+.bloque {
+  padding: 55px 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.bloque h2 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin: 20px 0;
+}
+
+.bloque p {
+  font-size: 16px;
+  line-height: 1.9;
+  color: #555;
+  max-width: 850px;
+}
+
+.bloque strong {
+  color: #242424;
+}
+
+/* Diagrama */
+
+.concepto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 30px 0;
+  padding: 25px;
+  background: #202124;
+  color: white;
+}
+
+.concepto span {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.concepto strong {
+  color: #dd0031;
+  font-size: 20px;
+}
+
+/* Código */
+
+.codigo {
+  background: #202124;
+  color: #f5f5f5;
+  padding: 25px;
+  margin: 25px 0;
+  overflow-x: auto;
+  border-left: 3px solid #dd0031;
+}
+
+.codigo code {
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre;
+}
+
+/* Explicaciones */
+
+.explicacion {
+  padding-left: 25px;
+}
+
+.explicacion li {
+  padding: 8px 0;
+  color: #555;
+  line-height: 1.8;
+}
+
+.explicacion strong {
+  color: #242424;
+}
+
+/* Nota */
+
+.nota {
+  padding: 25px;
+  border-left: 4px solid #dd0031;
+  background: #f5f3ee;
+  line-height: 1.8;
+  margin: 30px 0;
+  color: #555;
+}
+
+/* Ejemplo en funcionamiento */
+
+.resultado {
+  margin: 30px 0;
+  padding: 40px;
+  background: #f5f3ee;
+  border: 1px solid #e5e2dc;
+}
+
+.resultado-etiqueta {
+  display: block;
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.resultado h3 {
+  color: #dd0031;
+  font-size: clamp(32px, 5vw, 55px);
+  margin: 25px 0 10px;
+}
+
+.resultado p {
+  font-size: 18px;
+  color: #666;
+}
+
+.resultado button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 22px;
+  background: #dd0031;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.resultado button:hover {
+  background: #a80025;
+}
+
+.contador {
+  display: block;
+  margin-top: 20px;
+  color: #888;
+  font-size: 12px;
+}
+
+/* Cierre */
+
+.fin-capitulo {
+  padding: 60px 0 20px;
+}
+
+.fin-capitulo span {
+  color: #dd0031;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.fin-capitulo h2 {
+  font-size: 35px;
+  letter-spacing: -1px;
+  margin: 25px 0;
+}
+
+.fin-capitulo p {
+  color: #777;
+  line-height: 1.8;
+  max-width: 750px;
+}
+
+.fin-capitulo a {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 15px 20px;
+  background: #dd0031;
+  color: white;
+  text-decoration: none;
+}
+
+.fin-capitulo a:hover {
+  background: #a80025;
+}
+
+/* Adaptación móvil */
+
+@media (max-width: 650px) {
+  .primeros-pasos {
+    padding: 35px 6%;
+  }
+
+  .capitulo h1 {
+    letter-spacing: -1px;
+  }
+
+  .bloque h2 {
+    font-size: 25px;
+  }
+
+  .codigo {
+    padding: 18px;
+  }
+
+  .codigo code {
+    font-size: 12px;
+  }
+
+  .resultado {
+    padding: 25px;
+  }
+
+  .concepto {
+    gap: 10px;
+  }
+}
+.codigo-texto {
+  display: block;
+  width: 100%;
+  resize: none;
+  overflow: hidden;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  white-space: pre;
+}
