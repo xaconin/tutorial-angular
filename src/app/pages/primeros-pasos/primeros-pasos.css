@@ -128,7 +128,46 @@
     flex-direction: column;
   }
 }
+.video-container {
+  position: relative;
+  margin: 38px 0;
+  padding: 14px;
+  background: #202124;
+  border: 1px solid #383838;
+  border-left: 5px solid #dd0031;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
 
+.video-container::before {
+  content: "▶  VÍDEO TUTORIAL";
+  display: block;
+  width: fit-content;
+  margin-bottom: 12px;
+  padding: 7px 12px;
+  background: #dd0031;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.video-container video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+  border-radius: 6px;
+}
+
+.pie-video {
+  color: #ccc !important;
+  font-size: 13px !important;
+  margin: 12px 2px 0 !important;
+}
 
 
 /* ===== CABECERAS HOMOGENEIZADAS ===== */

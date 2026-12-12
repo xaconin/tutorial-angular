@@ -128,7 +128,6 @@
   }
 }
 
-
 /* ===== CABECERAS HOMOGENEIZADAS ===== */
 :host { display:block; color:#242424; font-family:Arial, Helvetica, sans-serif; }
 .capitulo, .instalacion, .justificacion {
