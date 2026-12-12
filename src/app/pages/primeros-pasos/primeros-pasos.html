@@ -1,347 +1,256 @@
 
-<main class="primeros-pasos">
 
-  <!-- CABECERA -->
-  <header class="capitulo">
 
-    <span class="sobretitulo">
-      CAPÍTULO 03 / PRIMEROS PASOS
-    </span>
+<section class="capitulo">
 
-    <h1>Hola,<br><span>Mundo.</span></h1>
-
-    <p class="entradilla">
-      Ha llegado el momento de escribir nuestra primera
-      aplicación Angular. En este capítulo descubriremos
-      cómo se construye un componente, cómo se relaciona
-      con su plantilla y cómo muestra información dinámica.
+  <header class="cabecera-capitulo">
+    <span class="numero">CAPÍTULO 03 / Primer Proyecto</span>
+    <h1>Hola al Mundo! Angular</h1>
+    <p>
+      En este capítulo comenzaremos a construir nuestra propia aplicación
+      Angular, conoceremos su estructura y prepararemos el proyecto para
+      desarrollar las distintas páginas del tutorial.
     </p>
-
-    <div class="objetivo">
-      <span>OBJETIVO DEL CAPÍTULO</span>
-      <p>
-        Comprender la estructura básica de un componente Angular,
-        mostrar información mediante interpolación y reaccionar
-        a una acción del usuario.
-      </p>
-    </div>
-
   </header>
 
-
-  <!-- 01 -->
-  <section class="bloque">
-
-    <span class="numero">01 — CONCEPTO</span>
-
-    <h2>¿Qué es una aplicación Angular?</h2>
+  <!-- 03.01 -->
+  <article class="bloque">
+    <span class="numero">03.01</span>
+    <h2>Creación del proyecto Angular</h2>
 
     <p>
-      Angular es un framework que permite desarrollar aplicaciones
-      web mediante componentes. Cada componente representa una
-      parte de la interfaz y combina lógica, estructura y
-      presentación.
+      Una vez instalado Node.js y Angular CLI, podemos comenzar a crear
+      nuestra aplicación. Para ello, abriremos una terminal y ejecutaremos
+      el siguiente comando:
     </p>
 
-    <p>
-      Una aplicación Angular se compone habitualmente de varios
-      componentes que trabajan conjuntamente. El componente raíz
-      sirve como punto de entrada visual y puede contener otros
-      componentes que forman la aplicación.
-    </p>
-
-    <div class="concepto">
-      <span>COMPONENTE</span>
-      <strong>+</strong>
-      <span>PLANTILLA</span>
-      <strong>+</strong>
-      <span>DATOS</span>
-      <strong>→</strong>
-      <span>INTERFAZ</span>
+    <div class="codigo">
+      <pre><code>ng new tutorial-angular</code></pre>
     </div>
 
     <p>
-      En nuestro ejemplo construiremos un componente sencillo
-      que mostrará un mensaje y permitirá modificarlo.
-    </p>
-
-  </section>
-
-
-  <!-- 02 -->
-  <section class="bloque">
-
-    <span class="numero">02 — ESTRUCTURA</span>
-
-    <h2>Conociendo nuestro componente</h2>
-
-    <p>
-      El componente está definido en el archivo
-      <strong>primeros-pasos.ts</strong>. Este archivo contiene
-      la clase que representa su comportamiento.
-    </p>
-
-    <pre class="codigo"><code>export class PrimerosPasos &#123;
-
-  nombre = 'Angular';
-  mensaje = '¡Hola Mundo!';
-  contador = 0;
-
-&#125;</code></pre>
-
-    <p>
-      La palabra clave <code>export</code> permite que la clase
-      pueda utilizarse desde otros archivos.
+      Angular CLI nos guiará durante la configuración inicial del proyecto.
+      Podremos seleccionar las opciones que se adapten a las necesidades
+      de nuestra aplicación.
     </p>
 
     <p>
-      Las propiedades <code>nombre</code>, <code>mensaje</code>
-      y <code>contador</code> almacenan los datos que empleará
-      nuestra interfaz.
+      Una vez finalizada la creación, accederemos a la carpeta del proyecto:
     </p>
 
-    <div class="nota">
-      <strong>Importante:</strong>
-      En Angular, la clase TypeScript contiene los datos y la
-      lógica. La plantilla HTML se encarga de presentar esa
-      información al usuario.
+    <div class="codigo">
+      <pre><code>cd tutorial-angular</code></pre>
     </div>
 
-  </section>
-
-
-  <!-- 03 -->
-  <section class="bloque">
-
-    <span class="numero">03 — DECORADOR</span>
-
-    <h2>¿Qué hace @Component?</h2>
+    <h3>Demostración: creación del proyecto</h3>
 
     <p>
-      Angular utiliza el decorador <code>@Component</code>
-      para identificar una clase como componente y asociarla
-      con los recursos que necesita.
+      En el siguiente vídeo podemos observar el proceso de creación de
+      un proyecto Angular desde la terminal.
+    </p>
+    <div class="video-container">
+      <video controls preload="metadata" 
+              poster="images/creacionProyecto.png">
+        <source src="videos/nuevoProyecto.mp4" type="video/mp4">
+        Tu navegador no admite la reproducción de vídeo.
+      </video>
+    </div>
+
+    <p class="pie-video">
+      Vídeo 1. Creación del proyecto Angular. Elaboración propia.
+    </p>
+  </article>
+
+  <!-- 03.02 -->
+  <article class="bloque">
+    <span class="numero">03.02</span>
+    <h2>Conociendo la estructura del proyecto</h2>
+
+    <p>
+      Angular genera una estructura inicial de carpetas y archivos que
+      permite organizar el código y los recursos de nuestra aplicación.
+      Es importante conocer los elementos principales antes de comenzar
+      a desarrollar.
     </p>
 
-    <pre class="codigo"><code>@Component(&#123;
-  selector: 'app-primeros-pasos',
-  imports: [RouterLink],
-  templateUrl: './primeros-pasos.html',
-  styleUrl: './primeros-pasos.css'
-&#125;)</code></pre>
-
-    <ul class="explicacion">
-      <li>
-        <strong>selector:</strong>
-        identifica el componente mediante una etiqueta HTML
-        cuando se utiliza dentro de otra plantilla.
-      </li>
-      <li>
-        <strong>imports:</strong>
-        declara las dependencias utilizadas en la plantilla.
-        En este caso, RouterLink permite navegar entre rutas.
-      </li>
-      <li>
-        <strong>templateUrl:</strong>
-        indica dónde se encuentra la plantilla HTML.
-      </li>
-      <li>
-        <strong>styleUrl:</strong>
-        señala el archivo CSS asociado al componente.
-      </li>
+    <ul>
+      <li><strong>src:</strong> contiene el código fuente de la aplicación.</li>
+      <li><strong>app:</strong> contiene los componentes y elementos principales.</li>
+      <li><strong>public:</strong> permite almacenar recursos estáticos como imágenes y vídeos.</li>
+      <li><strong>angular.json:</strong> contiene la configuración del proyecto.</li>
+      <li><strong>package.json:</strong> define dependencias y scripts de npm.</li>
+      <li><strong>tsconfig.json:</strong> configura el compilador TypeScript.</li>
     </ul>
 
     <p>
-      De esta forma, Angular relaciona la clase, la plantilla
-      y los estilos para construir el componente.
+      Esta organización facilita el mantenimiento y la ampliación de nuestra
+      aplicación a medida que incorporamos nuevas funcionalidades.
     </p>
+  </article>
 
-  </section>
-
-
-  <!-- 04 -->
-  <section class="bloque">
-
-    <span class="numero">04 — INTERPOLACIÓN</span>
-
-    <h2>Mostrar datos en HTML</h2>
+  <!-- 03.03 -->
+  <article class="bloque">
+    <span class="numero">03.03</span>
+    <h2>Creación de componentes</h2>
 
     <p>
-      Una de las funcionalidades más sencillas de Angular
-      es la interpolación. Permite mostrar el valor de una
-      propiedad de TypeScript dentro de la plantilla.
-    </p>
-
-<pre class="codigo"><code>
-    <textarea readonly rows="2" class="codigo-texto" ngNonBindable>
-    <h2>{{ mensaje }}</h2>
-    <p>Bienvenido a {{ nombre }}</p>
-    </textarea>
-</code></pre>
-
-    <p>
-      Las dobles llaves indican que Angular debe evaluar
-      una expresión y representar su resultado.
+      Los componentes son una de las piezas fundamentales de Angular.
+      Permiten dividir la interfaz en bloques reutilizables e independientes,
+      cada uno con su propia lógica y presentación.
     </p>
 
     <p>
-      Si la propiedad <code>mensaje</code> contiene
-      <code>¡Hola Mundo!</code>, ese será el texto que
-      aparecerá en el navegador.
+      Para generar un componente mediante Angular CLI utilizaremos:
+    </p>
+
+    <div class="codigo">
+      <pre><code>ng generate component pages/introduccion</code></pre>
+    </div>
+
+    <p>
+      También podemos utilizar su forma abreviada:
+    </p>
+
+    <div class="codigo">
+      <pre><code>ng g c pages/introduccion</code></pre>
+    </div>
+
+    <p>
+      Angular generará los archivos necesarios para implementar el
+      componente, incluyendo su lógica TypeScript, plantilla HTML y estilos.
     </p>
 
     <div class="nota">
-      La interpolación se utiliza principalmente para mostrar
-      valores. No es necesario escribir manualmente el contenido
-      cada vez que cambia una propiedad.
+      <strong>Consejo:</strong> organizar los componentes por páginas o
+      funcionalidades ayuda a mantener una estructura clara y facilita
+      el desarrollo de aplicaciones más grandes.
     </div>
+  </article>
 
-  </section>
-
-
-  <!-- 05 -->
-  <section class="bloque">
-
-    <span class="numero">05 — INTERACCIÓN</span>
-
-    <h2>Responder a las acciones</h2>
+  <!-- 03.04 -->
+  <article class="bloque">
+    <span class="numero">03.04</span>
+    <h2>Construyendo la estructura de nuestra web</h2>
 
     <p>
-      Angular también permite asociar eventos de la interfaz
-      con métodos definidos en el componente.
+      Nuestro objetivo será desarrollar un tutorial dividido en diferentes
+      capítulos. Para ello, estableceremos una estructura común que permita
+      mantener la coherencia visual entre todas las páginas.
     </p>
 
-    <pre class="codigo"><code>&lt;button (click)="cambiarMensaje()"&gt;
-  Cambiar mensaje
-&lt;/button&gt;</code></pre>
+    <p>La aplicación contará con elementos comunes como:</p>
+
+    <ul>
+      <li>Una cabecera con el título y la imagen principal.</li>
+      <li>Un menú de navegación para acceder a los capítulos.</li>
+      <li>Un área central donde se mostrará el contenido.</li>
+      <li>Una navegación entre capítulos.</li>
+      <li>Un pie de página con información del proyecto.</li>
+    </ul>
 
     <p>
-      La expresión <code>(click)</code> indica que cuando el
-      usuario pulsa el botón se ejecutará el método
-      <code>cambiarMensaje()</code>.
+      De esta forma, cada capítulo podrá centrarse en su contenido sin
+      tener que repetir toda la estructura visual de la página.
     </p>
+  </article>
 
-    <pre class="codigo"><code>cambiarMensaje() &#123;
-  this.contador++;
-
-  this.mensaje = this.contador % 2 === 0
-    ? '¡Hola Mundo!'
-    : '¡Angular está funcionando!';
-&#125;</code></pre>
+  <!-- 03.05 -->
+  <article class="bloque">
+    <span class="numero">03.05</span>
+    <h2>Configurando las rutas</h2>
 
     <p>
-      El método incrementa el contador y alterna el mensaje.
-      La palabra <code>this</code> hace referencia a las
-      propiedades y métodos de la instancia del componente.
+      Angular permite gestionar la navegación mediante su sistema de
+      enrutamiento. Gracias a él podemos mostrar diferentes componentes
+      dependiendo de la dirección visitada.
     </p>
 
     <p>
-      Al cambiar la propiedad, Angular actualiza la
-      representación correspondiente de la plantilla.
+      Las rutas se configuran en el archivo <code>app.routes.ts</code>.
+      Por ejemplo:
     </p>
 
-  </section>
-
-
-  <!-- 06 -->
-  <section class="bloque">
-
-    <span class="numero">06 — DEMOSTRACIÓN</span>
-
-    <h2>Tu primer Hola Mundo</h2>
-
-    <p>
-      Ahora puedes probar el componente directamente.
-      Pulsa el botón para modificar el mensaje y observar
-      cómo cambia la interfaz.
-    </p>
-
-    <div class="resultado">
-
-      <span class="resultado-etiqueta">
-        APLICACIÓN ANGULAR EN EJECUCIÓN
-      </span>
-
-      <h3>&#123;&#123; mensaje &#125;&#125;</h3>
-
-      <p>Bienvenido a &#123;&#123; nombre &#125;&#125;</p>
-
-      <button (click)="cambiarMensaje()">
-        Cambiar mensaje
-      </button>
-
-      <span class="contador">
-        Interacciones realizadas: &#123;&#123; contador &#125;&#125;
-      </span>
-
+    <div class="codigo">
+      <pre><code>{{ codigoRutas }}</code></pre>
     </div>
 
     <p>
-      Esta demostración muestra la relación entre el código
-      TypeScript, la plantilla HTML y la interacción del usuario.
+      Una vez configuradas las rutas, podremos navegar entre las páginas
+      sin necesidad de recargar completamente la aplicación.
     </p>
+  </article>
 
-  </section>
-
-
-  <!-- 07 -->
-  <section class="bloque">
-
-    <span class="numero">07 — EJECUCIÓN</span>
-
-    <h2>Visualizar la aplicación</h2>
+  <!-- 03.06 -->
+  <article class="bloque">
+    <span class="numero">03.06</span>
+    <h2>Estilos y diseño</h2>
 
     <p>
-      Para iniciar el servidor de desarrollo de Angular
-      utilizamos el siguiente comando desde la carpeta
-      raíz del proyecto:
+      Angular permite definir estilos específicos para cada componente
+      y también estilos globales para toda la aplicación.
     </p>
 
-    <pre class="codigo"><code>ng serve</code></pre>
+    <p>
+      En nuestro proyecto utilizaremos CSS para personalizar la apariencia
+      de las páginas y Bootstrap para facilitar la creación de elementos
+      responsive y componentes visuales.
+    </p>
 
     <p>
-      Angular compila la aplicación y pone en marcha un
-      servidor local. Podemos acceder a él desde el navegador
+      Separar los estilos del contenido HTML mejora la organización y
+      permite modificar el diseño sin alterar la lógica de la aplicación.
+    </p>
+  </article>
+
+  <!-- 03.07 -->
+  <article class="bloque">
+    <span class="numero">03.07</span>
+    <h2>Ejecutando nuestra aplicación</h2>
+
+    <p>
+      Cuando hayamos realizado los primeros cambios, podremos iniciar
+      el servidor de desarrollo para comprobar el resultado.
+    </p>
+
+    <div class="codigo">
+      <pre><code>ng serve</code></pre>
+    </div>
+
+    <p>
+      Por defecto, podremos acceder a nuestra aplicación desde el navegador
       mediante la dirección:
     </p>
 
-    <pre class="codigo"><code>http://localhost:4200</code></pre>
-
-    <p>
-      Para visualizar nuestro capítulo, accedemos a la ruta
-      correspondiente:
-    </p>
-
-    <pre class="codigo"><code>http://localhost:4200/primeros-pasos</code></pre>
-
-    <div class="nota">
-      Durante el desarrollo, Angular detecta los cambios
-      realizados en los archivos y actualiza la aplicación
-      para facilitar su comprobación.
+    <div class="codigo">
+      <pre><code>http://localhost:4200</code></pre>
     </div>
 
-  </section>
-
+    <p>
+      El servidor de desarrollo detectará muchos de los cambios realizados
+      en el código y actualizará la aplicación automáticamente.
+    </p>
+  </article>
 
   <!-- CIERRE -->
-  <footer class="fin-capitulo">
-
-    <span>CAPÍTULO COMPLETADO</span>
-
-    <h2>Ya sabemos cómo funciona un componente.</h2>
-
+  <div class="fin-capitulo">
+    <h2>¡Ya tenemos nuestro proyecto preparado!</h2>
     <p>
-      Hemos creado propiedades, mostrado información mediante
-      interpolación y reaccionado a eventos. En el siguiente
-      capítulo aplicaremos estos conceptos para construir
-      una aplicación más completa.
+      Hemos creado la aplicación, conocido su estructura y establecido
+      las bases para comenzar a desarrollar nuestro tutorial.
+      En el siguiente capítulo profundizaremos en su utilización y
+      en los elementos que nos permitirán construir páginas dinámicas.
     </p>
+  </div>
 
-   <nav class="navegacion-capitulos">
-  <a routerLink="/instalacion">← Instalación</a>
-  <a routerLink="/utilizacion">Utilización →</a>
-</nav>
+  <!-- NAVEGACIÓN -->
+  <nav class="navegacion-capitulos">
+    <a routerLink="/instalacion" class="btn-anterior">
+      ← Capítulo anterior
+    </a>
 
-  </footer>
+    <a routerLink="/utilizacion" class="btn-siguiente">
+      Siguiente capítulo →
+    </a>
+  </nav>
 
-</main>
+</section>

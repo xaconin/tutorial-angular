@@ -13,6 +13,17 @@ export class PrimerosPasos {
   nombre = 'Angular';
   mensaje = '¡Hola Mundo!';
   contador = 0;
+  codigoRutas = `
+import { Routes } from '@angular/router';
+import { Introduccion } from './pages/introduccion/introduccion';
+
+export const routes: Routes = [
+  {
+    path: 'introduccion',
+    component: Introduccion
+  }
+];
+`;
 
   cambiarMensaje() {
     this.contador++;
