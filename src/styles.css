@@ -1,4 +1,24 @@
+/* Cabecera Principal */
+.cabecera-principal {
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
 
+.cabecera-principal img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+@media (max-width: 768px) {
+  .cabecera-principal {
+    height: 160px;
+  }
+}
 /* Navegación común entre capítulos */
 
 .navegacion-capitulos {
